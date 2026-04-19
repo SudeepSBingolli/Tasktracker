@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Task Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <section id="loginView" class="card login-card">
+      <h1>Team Dashboard Login</h1>
+      <p class="subtext">Use the admin credentials to access and manage tasks.</p>
+
+      <form id="loginForm" class="form-grid">
+        <label for="username">Login ID</label>
+        <input id="username" name="username" type="text" placeholder="Enter login ID" required />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter password" required />
+
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+
+      <p id="loginError" class="error-text" aria-live="polite"></p>
+      <p class="hint">Default login: <strong>admin</strong> / <strong>12345678</strong></p>
+    </section>
+
+    <section id="dashboardView" class="card dashboard hidden">
+      <header class="dashboard-header">
+        <div>
+          <h2>Project Task Tracker</h2>
+          <p class="subtext">Assign work, track progress, and mark tasks as completed.</p>
+          <p id="syncMode" class="sync-mode" aria-live="polite">Sync: Checking...</p>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline" type="button">Logout</button>
+      </header>
+
+      <div class="stats-row">
+        <article class="stat-card">
+          <h3>Total Tasks</h3>
+          <p id="totalCount">0</p>
+        </article>
+        <article class="stat-card">
+          <h3>Pending</h3>
+          <p id="pendingCount">0</p>
+        </article>
+        <article class="stat-card">
+          <h3>Completed</h3>
+          <p id="completedCount">0</p>
+        </article>
+      </div>
+
+      <section class="task-form-wrap">
+        <h3>Add / Assign Task</h3>
+        <form id="taskForm" class="task-form">
+          <input id="taskTitle" type="text" placeholder="Task title" required />
+          <input id="taskOwner" type="text" placeholder="Assign to (name)" required />
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+      </section>
+
+      <section class="task-controls">
+        <div class="filter-buttons" role="group" aria-label="Task filter">
+          <button class="btn btn-filter active" data-filter="all" type="button">All</button>
+          <button class="btn btn-filter" data-filter="pending" type="button">Pending</button>
+          <button class="btn btn-filter" data-filter="completed" type="button">Completed</button>
+        </div>
+        <button id="clearCompletedBtn" class="btn btn-outline" type="button">Clear Completed</button>
+      </section>
+
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <p id="emptyState" class="empty-state hidden">No tasks found for this filter.</p>
+
+      <section id="taskDetails" class="task-details hidden" aria-live="polite">
+        <div class="details-header">
+          <h3 id="detailsTitle">Task Details</h3>
+          <button id="closeDetailsBtn" class="btn btn-outline" type="button">Exit</button>
+        </div>
+        <p id="detailsOwner" class="details-owner"></p>
+        <p id="detailsObjective" class="details-line"></p>
+        <p id="detailsOutput" class="details-line"></p>
+        <p id="detailsCriteria" class="details-line"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
